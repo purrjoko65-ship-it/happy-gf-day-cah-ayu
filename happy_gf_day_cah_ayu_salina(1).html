@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy GF Day — Cah Ayu Salina 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden;
+  font-family:"DM Sans",sans-serif; color:#6d4056;
+  background:linear-gradient(145deg,#fff4f8 0%,#ffdce9 48%,#f8c5d9 100%);
+}
+body:before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 18px}
+.card{
+  position:relative; width:min(720px,100%); padding:48px 30px 38px;
+  text-align:center; border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.62); backdrop-filter:blur(14px);
+  border-radius:30px; box-shadow:0 25px 70px rgba(151,75,108,.18);
+}
+.badge{display:inline-block;padding:8px 15px;border-radius:99px;background:#fff;color:#c05a82;font-size:13px;font-weight:700;letter-spacing:1.5px}
+h1{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(42px,8vw,70px);line-height:1;margin:20px 0 5px;color:#a63f6b}
+.name{font-size:20px;font-weight:700;color:#c2557e;margin-bottom:26px}
+.heart{font-size:44px;animation:beat 1.5s infinite;display:inline-block}
+@keyframes beat{50%{transform:scale(1.15)}}
+.message{font-size:16px;line-height:1.9;max-width:580px;margin:20px auto;color:#744a5d}
+.message p{margin:0 0 15px}
+.signature{font-family:"Playfair Display",serif;font-style:italic;font-size:24px;color:#aa4b70;margin-top:25px}
+button{
+  border:0; cursor:pointer; margin-top:20px; padding:13px 22px;
+  border-radius:999px; color:#fff; background:#d96792;
+  font-weight:700; box-shadow:0 10px 25px rgba(217,103,146,.28);
+  transition:.2s;
+}
+button:hover{transform:translateY(-2px);background:#c95783}
+.footer{margin-top:25px;font-size:12px;color:#a56d83}
+.float{position:fixed;bottom:-30px;font-size:20px;opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="badge">A LITTLE MESSAGE FOR YOU ♡</div>
+    <div class="heart">💗</div>
+    <h1>Happy GF Day</h1>
+    <div class="name">Cah Ayu Salina</div>
+
+    <section class="message">
+      <p>Hai, Cah Ayu Salina. 💕</p>
+      <p>
+        Hari ini aku cuma mau bilang satu hal sederhana:
+        <b>aku bersyukur pernah dipertemukan sama kamu.</b>
+      </p>
+      <p>
+        Terima kasih karena sudah menjadi seseorang yang begitu berarti.
+        Mungkin aku belum selalu bisa menunjukkan semuanya dengan sempurna,
+        tapi aku harap kamu tahu kalau kehadiran kamu punya tempat yang spesial.
+      </p>
+      <p>
+        Semoga kamu selalu dikelilingi hal-hal baik, banyak alasan untuk tersenyum,
+        dan selalu ingat kalau kamu pantas mendapatkan kasih sayang yang tulus.
+      </p>
+      <p>
+        <b>Happy GF Day, Cah Ayu Salina. 💗</b><br>
+        Semoga hari ini menjadi salah satu hari kecil yang membuat kamu tersenyum.
+      </p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:#a64d70;margin-top:24px;">
+        I really can’t wait until we can finally meet and share a warm hug. ♡
+      </p>
+    </section>
+
+    <div class="signature">with love, for Cah Ayu Salina ♡</div>
+    <button id="musicBtn">♫ Putar musik</button>
+    <div class="footer">made with a little bit of pink & lots of love ♡</div>
+  </main>
+</div>
+
+<script>
+const hearts=["💗","💕","♡","🌸","💞"];
+for(let i=0;i<18;i++){
+  const s=document.createElement("span");
+  s.className="float"; s.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(7+Math.random()*8)+"s";
+  s.style.animationDelay=(-Math.random()*10)+"s";
+  document.body.appendChild(s);
+}
+
+// Musik instrumental lembut sederhana, dibuat langsung di browser.
+let ctx, timer, playing=false, step=0;
+const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+function playNote(freq,time,dur=.7){
+  const o=ctx.createOscillator(), g=ctx.createGain();
+  o.type="sine"; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,time);
+  g.gain.linearRampToValueAtTime(.045,time+.04);
+  g.gain.exponentialRampToValueAtTime(.001,time+dur);
+  o.connect(g); g.connect(ctx.destination); o.start(time); o.stop(time+dur);
+}
+function loop(){
+  if(!playing)return;
+  const now=ctx.currentTime;
+  playNote(notes[step%notes.length],now,.8);
+  if(step%4===0) playNote(notes[(step+2)%notes.length]/2,now,.95);
+  step++;
+}
+document.getElementById("musicBtn").onclick=async()=>{
+  if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state==="suspended") await ctx.resume();
+  playing=!playing;
+  const btn=document.getElementById("musicBtn");
+  if(playing){
+    btn.textContent="Ⅱ Hentikan musik";
+    loop(); timer=setInterval(loop,900);
+  }else{
+    btn.textContent="♫ Putar musik";
+    clearInterval(timer);
+  }
+};
+</script>
+</body>
+</html>
